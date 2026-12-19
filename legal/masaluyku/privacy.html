@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- Kaynak: yengec-uk/masaluyku marketing-site/. Metin orada değişince bu kopya da güncellenir. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1A1612">
+  <title>Gizlilik Politikası — MasalUyku</title>
+  <meta name="description" content="MasalUyku gizlilik politikası: hangi verileri topluyoruz, nasıl kullanıyoruz, nasıl koruyoruz.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+/* MasalUyku — warm ink + coral, melatonin-friendly */
+
+:root {
+  --bg: #1A1612;
+  --surface: #252018;
+  --surface-2: #2E2820;
+  --text: #F5F1ED;
+  --text-muted: #B4A89E;
+  --text-soft: #8A7E73;
+  --accent: #D97757;
+  --accent-soft: #E8A87C;
+  --border: #3A3328;
+  --moon: #F5DEB3;
+  --max-w: 760px;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "SF Pro Text",
+               system-ui, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+header.site {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: rgba(26, 22, 18, 0.92);
+  backdrop-filter: blur(8px);
+  z-index: 10;
+}
+
+header.site .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 17px;
+}
+
+header.site .moon-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(245, 222, 179, 0.18);
+  font-size: 16px;
+}
+
+header.site nav {
+  display: flex;
+  gap: 18px;
+  font-size: 14px;
+}
+
+header.site nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+header.site nav a:hover { color: var(--text); }
+
+h1 {
+  font-size: clamp(34px, 5.5vw, 52px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-size: 26px;
+  line-height: 1.3;
+  margin: 40px 0 14px;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 18px;
+  margin: 24px 0 8px;
+  font-weight: 600;
+}
+
+p, li {
+  color: var(--text);
+}
+
+.lead {
+  font-size: 19px;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-bottom: 28px;
+}
+
+.muted { color: var(--text-muted); }
+.soft  { color: var(--text-soft); font-size: 14px; }
+
+ul, ol {
+  margin: 12px 0 18px 22px;
+}
+
+li { margin: 6px 0; }
+
+a { color: var(--accent-soft); }
+
+a:hover { color: var(--accent); }
+
+.app-store-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--moon);
+  color: #1A1612;
+  text-decoration: none;
+  padding: 14px 24px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 16px;
+  margin: 12px 0 28px;
+  transition: filter 0.15s ease;
+}
+
+.app-store-cta:hover { filter: brightness(0.95); color: #1A1612; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 28px 0 8px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 18px;
+}
+
+.card .icon {
+  font-size: 22px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.card h3 { margin-top: 0; font-size: 17px; }
+
+.card p { font-size: 14.5px; color: var(--text-muted); margin: 0; }
+
+.steps {
+  counter-reset: step;
+  margin: 16px 0;
+  list-style: none;
+  padding: 0;
+}
+
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 44px;
+  margin: 14px 0;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(217, 119, 87, 0.15);
+  color: var(--accent-soft);
+  font-weight: 600;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 14px;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+th { color: var(--text-muted); font-weight: 600; }
+
+code {
+  background: var(--surface-2);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.callout {
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin: 18px 0;
+  color: var(--text-muted);
+  font-size: 14.5px;
+}
+
+.toc {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin: 16px 0 24px;
+  font-size: 14.5px;
+}
+
+.toc ol { margin-left: 20px; }
+.toc li { margin: 4px 0; }
+.toc a { color: var(--text-muted); text-decoration: none; }
+.toc a:hover { color: var(--accent); }
+
+footer.site {
+  border-top: 1px solid var(--border);
+  padding: 28px 20px 36px;
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 13px;
+  margin-top: 60px;
+}
+
+footer.site nav {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+footer.site a { color: var(--text-muted); text-decoration: none; }
+footer.site a:hover { color: var(--text); }
+
+@media (max-width: 480px) {
+  header.site nav { gap: 12px; font-size: 13px; }
+  .wrap { padding-top: 24px; }
+}
+
+</style>
+</head>
+<body>
+  <header class="site">
+    <a class="brand" href="https://masaluyku.com/">
+      <span class="moon-dot">🌙</span>
+      <span>MasalUyku</span>
+    </a>
+    <nav>
+      <a href="support.html">Destek</a>
+      <a href="privacy.html">Gizlilik</a>
+      <a href="kvkk.html">KVKK</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <h1>Gizlilik Politikası</h1>
+    <p class="soft">Son güncelleme: 19 Aralık 2026</p>
+
+    <p class="lead">
+      MasalUyku ("uygulama", "biz") çocuk gizliliği ve veri minimumu prensibine bağlıdır.
+      Bu politika hangi verileri topladığımızı, niye topladığımızı ve haklarınızı açıklar.
+    </p>
+
+    <div class="toc">
+      <strong>İçindekiler</strong>
+      <ol>
+        <li><a href="#kim">1. Kim olduğumuz</a></li>
+        <li><a href="#toplanan">2. Toplanan veriler</a></li>
+        <li><a href="#amac">3. Verilerin kullanım amacı</a></li>
+        <li><a href="#ucuncu">4. Üçüncü taraflar</a></li>
+        <li><a href="#saklama">5. Saklama süresi</a></li>
+        <li><a href="#cocuk">6. Çocuk verisi</a></li>
+        <li><a href="#haklar">7. Haklarınız</a></li>
+        <li><a href="#guvenlik">8. Güvenlik</a></li>
+        <li><a href="#degisim">9. Politika değişiklikleri</a></li>
+        <li><a href="#iletisim">10. İletişim</a></li>
+      </ol>
+    </div>
+
+    <h2 id="kim">1. Kim olduğumuz</h2>
+    <p>
+      MasalUyku, Türkçe konuşan ebeveynler için kişiselleştirilmiş çocuk uyku hikayeleri sunan bir iOS ve Android
+      uygulamasıdır (paket adı <code>uk.yengec.masaluyku</code>). Uygulamayı <strong>YENGEC LTD</strong> (Birleşik
+      Krallık) yayınlar; bu politikadaki kişisel verilerin veri sorumlusu YENGEC LTD'dir. İletişim:
+      <a href="mailto:tafraliugur.d@gmail.com">tafraliugur.d@gmail.com</a>.
+    </p>
+
+    <h2 id="toplanan">2. Toplanan veriler</h2>
+
+    <h3>2.1 Hesap bilgileri (Sign in with Apple / Google ile giriş)</h3>
+    <p>Android sürümünde giriş Google ile yapılır: Google hesabının <strong>e-posta adresi</strong>, <strong>adı</strong> ve
+      profil fotoğrafı bağlantısı hesabını oluşturmak için hesap sağlayıcımızda (Supabase) saklanır. Aşağıdaki Apple maddeleri iOS içindir.</p>
+    <ul>
+      <li>Apple ID üzerinden iletilen <strong>e-posta adresi</strong> (özel relay olabilir).</li>
+      <li>Apple tarafından sağlanan <strong>kullanıcı kimliği</strong> (uygulamaya özgü, anonim).</li>
+      <li>Adı veya soyadını paylaşmak isteğe bağlıdır; gizleyebilirsin.</li>
+    </ul>
+
+    <h3>2.2 Çocuk profili</h3>
+    <ul>
+      <li><strong>Çocuğun ön adı</strong> (hikayede kullanılması için).</li>
+      <li><strong>Yaşı</strong> ay cinsinden (hikaye uzunluğu ve dilini ayarlamak için).</li>
+      <li>Listeden seçtiğin <strong>ilgi alanları</strong> (ör. hayvanlar, uzay) ve masal isterken seçtiğin
+        "Bugün nasıldı?" / "Bugün ne oldu?" cevapları. Serbest metin kutusu yoktur.</li>
+      <li>Birden fazla profil kaydedebilirsin; her biri kendi hesabınla ilişkilidir.</li>
+      <li>Widget için girebileceğin doğum günü yalnızca cihazında tutulur, sunucuya gönderilmez.</li>
+    </ul>
+
+    <h3>2.3 Hikaye ve ses içeriği</h3>
+    <ul>
+      <li>Oluşturduğun ya da dinlediğin hikayelerin <strong>metni ve ses dosyası</strong>.</li>
+      <li>Hikaye geçmişin (kütüphane), tekrar dinleyebilmen için saklanır.</li>
+      <li>Bir masalı "Beğendim" ya da "Beğenmedim, yeniden yaz" diye işaretlemen ve seçtiğin neden (ör. çok uzun).</li>
+    </ul>
+
+    <h3>2.4 Teknik veriler</h3>
+    <ul>
+      <li>Günlük hikaye/ses üretim sayacı (kötüye kullanımı önlemek için).</li>
+      <li>Abonelik alırsan Apple ya da Google Play'in gönderdiği satın alma kaydı (ürün, bitiş tarihi); ödeme bilgin bize
+        gelmez.</li>
+      <li>Çökme ve hata raporları: cihaz modeli, işletim sistemi ve uygulama sürümü, hatanın teknik ayrıntısı
+        (Firebase Crashlytics).</li>
+      <li>Uygulamanın nasıl kullanıldığına dair kimliğinle eşleştirilmeyen bilgiler (ör. hangi ekranın açıldığı, bir
+        masalın dinlenmesi) ve uygulama performansı (açılış süresi, sunucu isteklerinin süresi) (Firebase Analytics ve
+        Performance Monitoring). Kullanım ve performans bilgisi yalnızca ebeveyn onayından sonra toplanır.</li>
+      <li>Firebase'in rastgele ürettiği uygulama ve kurulum kimlikleri ile bağlantının IP adresinden çıkarılan yaklaşık
+        konum (ülke ya da bölge). Cihazın konum servisleri kullanılmaz.</li>
+      <li>Bu bilgilere çocuğuna ait hiçbir veri (ad, yaş, sevdiği şeyler, masal metni) girmez.</li>
+      <li>Reklam tanımlayıcısı (IDFA / Android reklam kimliği) <strong>kullanılmaz</strong>. Reklam ve üçüncü taraf
+        izleme yok.</li>
+    </ul>
+
+    <h2 id="amac">3. Verilerin kullanım amacı</h2>
+    <ul>
+      <li>Sana özel hikayeler üretmek.</li>
+      <li>Hesabını yönetmek ve cihazlar arasında geçmişini senkronize etmek.</li>
+      <li>Servis sağlığını izlemek, çökmeleri ve hataları gidermek, uygulamayı iyileştirmek; maliyet/kötüye kullanımı
+        sınırlamak.</li>
+      <li>Yasal yükümlülüklere uymak (KVKK, GDPR).</li>
+    </ul>
+
+    <h2 id="ucuncu">4. Üçüncü taraflar</h2>
+    <p>Aşağıdaki sağlayıcılar verilerinin işlendiği zincirde yer alır:</p>
+    <table>
+      <thead>
+        <tr><th>Sağlayıcı</th><th>İşlev</th><th>Aktarılan veri</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Apple</td><td>Sign in with Apple, App Store dağıtımı ve abonelik doğrulaması</td><td>Apple kimliği, e-posta; satın alma kaydı (ödeme bilgisi yok)</td></tr>
+        <tr><td>Google</td><td>Google ile giriş, Google Play dağıtımı ve abonelik doğrulaması</td><td>E-posta, ad; satın alma belirteci</td></tr>
+        <tr><td>Google (Firebase)</td><td>Çökme raporları, kullanım istatistikleri ve performans ölçümü</td><td>Cihaz ve uygulama bilgisi, uygulama içi olaylar; kimliğinle eşleştirilmez, çocuk verisi gönderilmez</td></tr>
+        <tr><td>Supabase</td><td>Hesap, veri tabanı, dosya depolama</td><td>Hesap, profil, hikaye, ses</td></tr>
+        <tr><td>OpenAI</td><td>Masal metnini yazma, içerik güvenliği denetimi, metni sese dönüştürme</td><td>Çocuğun ön adı, ay cinsinden yaşı, seçtiğin ilgi alanları ve "Bugün nasıldı?" cevapları; masal metni</td></tr>
+        <tr><td>ElevenLabs</td><td>Metni sese dönüştürme</td><td>Masal metni (çocuğun adı metinde geçer)</td></tr>
+        <tr><td>DeepSeek</td><td>Düzenlenmiş masal metninin uygunluk denetimi (masal düzenleme şu an kapalı)</td><td>Masal metni; çocuğun adı gönderilmeden önce metinden çıkarılır</td></tr>
+        <tr><td>Netlify</td><td>Tanıtım sitesi barındırma</td><td>Site ziyaretleri için standart sunucu kayıtları</td></tr>
+      </tbody>
+    </table>
+    <p class="soft">
+      Bu sağlayıcılar yalnızca hizmetin işlevini yerine getirmek için veri işler; veriler reklam veya pazarlama
+      için satılmaz.
+    </p>
+
+    <h2 id="saklama">5. Saklama süresi</h2>
+    <ul>
+      <li>Hesap aktifken: tüm veriler saklanır, istediğin zaman erişebilir veya silebilirsin.</li>
+      <li>Hesap silindiğinde: çocuk profilleri, hikayeler, ses dosyaları ve MasalUyku profilin <strong>30 gün içinde</strong>
+        kalıcı olarak silinir.</li>
+      <li>Giriş kaydın (e-posta adresi, Apple/Google kimliği ve Google'dan gelen ad/fotoğraf bağlantısı), aynı
+        geliştiricinin diğer uygulamalarıyla ortak bir giriş hizmetinde tutulur; MasalUyku verilerini silmek bu kaydı
+        silmez. Giriş kaydının da silinmesini <a href="mailto:tafraliugur.d@gmail.com">tafraliugur.d@gmail.com</a>
+        adresine yazarak isteyebilirsin; 30 gün içinde silinir.</li>
+      <li>Yasal yükümlülük gereği saklanması gereken anonim teknik kayıtlar bu süreden ayrı tutulabilir.</li>
+      <li>Kötüye kullanımı önlemek için (hesabı silip yeniden açarak hediye masalını ya da aylık hakları yeniden almak)
+        silme sırasında yalnızca SHA-256 özetleri saklanır: hediyesini kullanmış ya da masal üretmiş hesabın giriş
+        kimliğinin ve e-posta adresinin özeti ile silindiği ayın kullanım kayıtlarında hesap kimliğinin özeti. Bu
+        özetler başka hiçbir amaçla kullanılmaz; daha eski kullanım kayıtları anonimleştirilir.</li>
+    </ul>
+
+    <h2 id="cocuk">6. Çocuk verisi</h2>
+    <p>
+      MasalUyku <strong>ebeveynler</strong> için tasarlanmıştır; hesabı yetişkin bir Apple ya da Google hesabı sahibi açar
+      ve kullanır. Çocuğun adı, ay-yaşı, seçtiğin ilgi alanları ve "Bugün nasıldı?" cevapları dışında çocuğa ait kişisel
+      veri toplanmaz: konum yok, fotoğraf yok, ses kaydı yok, sunucuda doğum tarihi yok, sağlık verisi yok.
+    </p>
+    <p>
+      Tüm AI üretimi içerikler <strong>OpenAI moderation</strong> hizmetinden ve telifli karakter denetiminden geçer;
+      çocuk içeriği için eşik düşük tutulmuştur. Riskli içerik üretildiğinde reddedilir ve sana alternatif sunulur.
+    </p>
+
+    <h2 id="haklar">7. Haklarınız</h2>
+    <p>KVKK 11. madde ve GDPR kapsamında şu haklara sahipsin:</p>
+    <ul>
+      <li><strong>Erişim:</strong> verilerinin kopyasını isteyebilirsin.</li>
+      <li><strong>Düzeltme:</strong> yanlış veriyi düzeltebilirsin (uygulama içinden).</li>
+      <li><strong>Rızayı geri alma:</strong> verdiğin onayı geri almak için bize yazabilirsin; hesabını silmek de
+        verilerinin işlenmesini durdurur.</li>
+      <li><strong>Silme:</strong> hesabını ve tüm verilerini uygulama içinden tek dokunuşla silebilirsin.</li>
+      <li><strong>İtiraz:</strong> verilerinin işlenmesine kısmen ya da tamamen itiraz edebilirsin.</li>
+      <li><strong>Taşınabilirlik:</strong> verilerinin makine-okunur formatta dışa aktarılmasını isteyebilirsin.</li>
+    </ul>
+    <p>
+      Haklarını kullanmak için <a href="mailto:tafraliugur.d@gmail.com">tafraliugur.d@gmail.com</a> adresine
+      yazabilir ya da uygulama içindeki "Hesabımı Sil" eylemini kullanabilirsin. Türkiye'de Kişisel Verileri Koruma
+      Kurulu'na, Birleşik Krallık'ta ICO'ya, AB'de bulunduğun ülkenin veri koruma otoritesine şikâyette bulunma hakkın da
+      vardır.
+    </p>
+
+    <h2 id="guvenlik">8. Güvenlik</h2>
+    <ul>
+      <li>Tüm trafik HTTPS (TLS 1.3) üzerinden şifrelenir.</li>
+      <li>Veriler Supabase tarafında <strong>kullanıcı başına izole</strong> (Row Level Security) saklanır.</li>
+      <li>Ses dosyaları kısa ömürlü (1 saatlik) imzalı URL'lerle erişilir; doğrudan paylaşılamaz.</li>
+      <li>Sunucu API anahtarları yalnızca server-side ortamlarda tutulur, istemciye iletilmez.</li>
+    </ul>
+
+    <h2 id="degisim">9. Politika değişiklikleri</h2>
+    <p>
+      Bu politika güncellendiğinde "son güncelleme" tarihi değiştirilir. Önemli değişiklikler için uygulama içinden
+      bildirim gönderilir.
+    </p>
+
+    <h2 id="iletisim">10. İletişim</h2>
+    <p>
+      Soruların ya da talepler için: <a href="mailto:tafraliugur.d@gmail.com">tafraliugur.d@gmail.com</a>.
+      Yanıt süresi tipik olarak 7 iş günüdür.
+    </p>
+  </main>
+
+  <footer class="site">
+    <nav>
+      <a href="https://masaluyku.com/">Ana Sayfa</a>
+      <a href="privacy.html">Gizlilik</a>
+      <a href="kvkk.html">KVKK</a>
+      <a href="support.html">Destek</a>
+      <a href="mailto:tafraliugur.d@gmail.com">İletişim</a>
+    </nav>
+    <div>© 2026 YENGEC LTD · MasalUyku</div>
+  </footer>
+</body>
+</html>

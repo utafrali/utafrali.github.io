@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <!-- Kaynak: yengec-uk/masaluyku marketing-site/. Metin orada değişince bu kopya da güncellenir. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1A1612">
+  <title>KVKK Aydınlatma Metni — MasalUyku</title>
+  <meta name="description" content="6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında MasalUyku aydınlatma metni.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <style>
+/* MasalUyku — warm ink + coral, melatonin-friendly */
+
+:root {
+  --bg: #1A1612;
+  --surface: #252018;
+  --surface-2: #2E2820;
+  --text: #F5F1ED;
+  --text-muted: #B4A89E;
+  --text-soft: #8A7E73;
+  --accent: #D97757;
+  --accent-soft: #E8A87C;
+  --border: #3A3328;
+  --moon: #F5DEB3;
+  --max-w: 760px;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "SF Pro Text",
+               system-ui, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+header.site {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: rgba(26, 22, 18, 0.92);
+  backdrop-filter: blur(8px);
+  z-index: 10;
+}
+
+header.site .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 17px;
+}
+
+header.site .moon-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(245, 222, 179, 0.18);
+  font-size: 16px;
+}
+
+header.site nav {
+  display: flex;
+  gap: 18px;
+  font-size: 14px;
+}
+
+header.site nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+header.site nav a:hover { color: var(--text); }
+
+h1 {
+  font-size: clamp(34px, 5.5vw, 52px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-size: 26px;
+  line-height: 1.3;
+  margin: 40px 0 14px;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 18px;
+  margin: 24px 0 8px;
+  font-weight: 600;
+}
+
+p, li {
+  color: var(--text);
+}
+
+.lead {
+  font-size: 19px;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-bottom: 28px;
+}
+
+.muted { color: var(--text-muted); }
+.soft  { color: var(--text-soft); font-size: 14px; }
+
+ul, ol {
+  margin: 12px 0 18px 22px;
+}
+
+li { margin: 6px 0; }
+
+a { color: var(--accent-soft); }
+
+a:hover { color: var(--accent); }
+
+.app-store-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--moon);
+  color: #1A1612;
+  text-decoration: none;
+  padding: 14px 24px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 16px;
+  margin: 12px 0 28px;
+  transition: filter 0.15s ease;
+}
+
+.app-store-cta:hover { filter: brightness(0.95); color: #1A1612; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 28px 0 8px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 18px;
+}
+
+.card .icon {
+  font-size: 22px;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.card h3 { margin-top: 0; font-size: 17px; }
+
+.card p { font-size: 14.5px; color: var(--text-muted); margin: 0; }
+
+.steps {
+  counter-reset: step;
+  margin: 16px 0;
+  list-style: none;
+  padding: 0;
+}
+
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 44px;
+  margin: 14px 0;
+}
+
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(217, 119, 87, 0.15);
+  color: var(--accent-soft);
+  font-weight: 600;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 14px;
+}
+
+th, td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+th { color: var(--text-muted); font-weight: 600; }
+
+code {
+  background: var(--surface-2);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.callout {
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin: 18px 0;
+  color: var(--text-muted);
+  font-size: 14.5px;
+}
+
+.toc {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin: 16px 0 24px;
+  font-size: 14.5px;
+}
+
+.toc ol { margin-left: 20px; }
+.toc li { margin: 4px 0; }
+.toc a { color: var(--text-muted); text-decoration: none; }
+.toc a:hover { color: var(--accent); }
+
+footer.site {
+  border-top: 1px solid var(--border);
+  padding: 28px 20px 36px;
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 13px;
+  margin-top: 60px;
+}
+
+footer.site nav {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+footer.site a { color: var(--text-muted); text-decoration: none; }
+footer.site a:hover { color: var(--text); }
+
+@media (max-width: 480px) {
+  header.site nav { gap: 12px; font-size: 13px; }
+  .wrap { padding-top: 24px; }
+}
+
+</style>
+</head>
+<body>
+  <header class="site">
+    <a class="brand" href="https://masaluyku.com/">
+      <span class="moon-dot">🌙</span>
+      <span>MasalUyku</span>
+    </a>
+    <nav>
+      <a href="support.html">Destek</a>
+      <a href="privacy.html">Gizlilik</a>
+      <a href="kvkk.html">KVKK</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <h1>KVKK Aydınlatma Metni</h1>
+    <p class="soft">Son güncelleme: 19 Aralık 2026</p>
+
+    <p class="lead">
+      6698 sayılı <strong>Kişisel Verilerin Korunması Kanunu</strong> ("KVKK") uyarınca,
+      MasalUyku uygulamasını kullanırken işlenen kişisel verilerin niteliği, hangi amaçlarla işlendiği ve
+      Kanun'un 11. maddesi kapsamındaki haklarınız aşağıda açıklanmıştır.
+    </p>
+
+    <div class="callout">
+      Bu aydınlatma metni özet niteliğindedir. Daha kapsamlı veri işleme bilgileri için
+      <a href="privacy.html">Gizlilik Politikası</a> sayfasına bakabilirsin.
+    </div>
+
+    <h2>1. Veri Sorumlusu</h2>
+    <p>
+      <strong>YENGEC LTD</strong> (Birleşik Krallık), MasalUyku uygulamasının yayıncısı<br>
+      İletişim: <a href="mailto:tafraliugur.d@gmail.com">tafraliugur.d@gmail.com</a>
+    </p>
+
+    <h2>2. İşlenen Kişisel Veriler</h2>
+    <table>
+      <thead>
+        <tr><th>Veri kategorisi</th><th>Veri</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Kimlik</td><td>Apple ya da Google hesabı kimliği, kullanıcı kimliği, tercihen ad-soyad (Google ile girişte ad ve profil fotoğrafı bağlantısı)</td></tr>
+        <tr><td>İletişim</td><td>E-posta adresi (Apple özel relay olabilir)</td></tr>
+        <tr><td>Müşteri işlem</td><td>Çocuk ön adı, ay-bazlı yaş, seçilen ilgi alanları ve "Bugün nasıldı?" cevapları, oluşturulan hikayeler, ses dosyaları ve hikaye beğenileri; abonelik satın alma kaydı (ödeme bilgisi yok)</td></tr>
+        <tr><td>İşlem güvenliği</td><td>Günlük üretim sayaçları, çökme ve hata kayıtları (cihaz modeli, işletim sistemi ve uygulama sürümü)</td></tr>
+        <tr><td>Kullanım bilgisi</td><td>Kimliğe bağlanmayan uygulama içi olaylar, performans ölçümleri, Firebase uygulama kimlikleri ve IP'den çıkarılan yaklaşık konum (ebeveyn onayından sonra); çocuğa ait veri içermez</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. İşleme Amaçları</h2>
+    <ul>
+      <li>Hizmetin sunulması: kullanıcının çocuğuna özel hikaye üretmek ve sesini hazırlamak.</li>
+      <li>Hesap yönetimi ve cihazlar arası senkronizasyon.</li>
+      <li>Hizmet kalitesi ve güvenliğinin sağlanması.</li>
+      <li>Maliyet ve kötüye kullanım koruması (kullanıcı başına günlük üst sınırlar).</li>
+      <li>Kanun ve yasal yükümlülüklerin yerine getirilmesi.</li>
+    </ul>
+
+    <h2>4. İşlemenin Hukuki Sebepleri</h2>
+    <p>Kişisel verileriniz KVKK madde 5/2 uyarınca aşağıdaki sebeplerle işlenir:</p>
+    <ul>
+      <li><strong>(c)</strong> Sözleşmenin kurulması veya ifası için zorunlu olması.</li>
+      <li><strong>(ç)</strong> Kanuni yükümlülüğün yerine getirilmesi.</li>
+      <li><strong>(f)</strong> İlgili kişinin temel hak ve özgürlüklerine zarar vermemek kaydıyla, veri sorumlusunun
+        meşru menfaatleri için zorunlu olması.</li>
+    </ul>
+
+    <h2>5. Aktarım</h2>
+    <p>Kişisel verileriniz aşağıdaki kategorilerde aktarılır:</p>
+    <ul>
+      <li><strong>Yurtdışına aktarım:</strong> Apple, Google (Firebase dahil), Supabase, OpenAI, ElevenLabs, DeepSeek ve
+        Netlify hizmet sağlayıcılarına; yalnızca hizmetin sunumu ve iyileştirilmesi için gerekli ölçüde.</li>
+      <li>Hizmet sağlayıcıların sunucularının bir kısmı AB, ABD ve Çin bölgelerinde bulunabilir.</li>
+      <li>Veriler reklam, pazarlama veya üçüncü taraf profilleme amacıyla satılmaz veya paylaşılmaz.</li>
+    </ul>
+
+    <h2>6. Saklama Süresi</h2>
+    <ul>
+      <li>Hesap aktifken: kullanıcı talebine kadar saklanır.</li>
+      <li>Hesap silindiğinde: 30 gün içinde MasalUyku'ya ait tüm kişisel veriler (çocuk profilleri, masallar, ses
+        dosyaları, MasalUyku profili) kalıcı olarak silinir.</li>
+      <li>Giriş kaydı (e-posta adresi, Apple/Google kimliği) aynı geliştiricinin diğer uygulamalarıyla ortak bir giriş
+        hizmetinde tutulur ve MasalUyku verilerinin silinmesiyle silinmez; silinmesi
+        <a href="mailto:tafraliugur.d@gmail.com">tafraliugur.d@gmail.com</a> adresine başvurularak istenebilir ve
+        30 gün içinde yerine getirilir.</li>
+      <li>Kötüye kullanımı önlemek amacıyla (hesabı silip yeniden açarak hediye masalını ya da aylık hakları yeniden
+        almak) silme sırasında yalnızca SHA-256 özetleri saklanır: hediyesini kullanmış ya da masal üretmiş hesabın
+        giriş kimliğinin ve e-posta adresinin özeti ile silindiği ayın kullanım kayıtlarında hesap kimliğinin özeti.</li>
+      <li>Anonim teknik kayıtlar 12 ayı aşmayacak şekilde tutulur.</li>
+    </ul>
+
+    <h2>7. Kanun'un 11. Maddesi Kapsamındaki Haklarınız</h2>
+    <p>KVKK uyarınca veri sorumlusuna başvurarak aşağıdaki haklara sahipsiniz:</p>
+    <ol>
+      <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme.</li>
+      <li>İşlenmişse buna ilişkin bilgi talep etme.</li>
+      <li>İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme.</li>
+      <li>Yurt içi ve yurt dışı aktarıldığı üçüncü kişileri bilme.</li>
+      <li>Eksik veya yanlış işlenmişse düzeltilmesini isteme.</li>
+      <li>Kanun'un 7. maddesinde öngörülen şartlar çerçevesinde silinmesini veya yok edilmesini isteme.</li>
+      <li>Düzeltme ve silme işlemlerinin verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme.</li>
+      <li>Otomatik sistemlerle analiz edilmesi sonucu aleyhine bir sonuç çıkmasına itiraz etme.</li>
+      <li>Kanuna aykırı işleme nedeniyle zarara uğramanız halinde tazminat talep etme.</li>
+    </ol>
+
+    <h2>8. Başvuru Yöntemi</h2>
+    <p>
+      Yukarıda sayılan haklarını kullanmak için <a href="mailto:tafraliugur.d@gmail.com">tafraliugur.d@gmail.com</a>
+      adresine kimliğini doğrular nitelikte bilgilerle birlikte talebini iletmen yeterlidir. Talebiniz en geç
+      <strong>30 gün</strong> içinde sonuçlandırılır.
+    </p>
+
+    <p class="soft">
+      Veri Sorumluları Sicili Bilgi Sistemi (VERBİS) kayıt yükümlülüğü için sınır şartları sağlanmadığında
+      kayıt zorunluluğu yoktur; gelişmeler bu metinde güncellenir.
+    </p>
+  </main>
+
+  <footer class="site">
+    <nav>
+      <a href="https://masaluyku.com/">Ana Sayfa</a>
+      <a href="privacy.html">Gizlilik</a>
+      <a href="kvkk.html">KVKK</a>
+      <a href="support.html">Destek</a>
+      <a href="mailto:tafraliugur.d@gmail.com">İletişim</a>
+    </nav>
+    <div>© 2026 YENGEC LTD · MasalUyku</div>
+  </footer>
+</body>
+</html>
