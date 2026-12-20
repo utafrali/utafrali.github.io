@@ -181,8 +181,6 @@ a:hover { color: #F8C78C; }
 .brand:hover { color: var(--ink); }
 .brand img {
   width: 40px; height: 40px;
-  border-radius: 12px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
 }
 
 .topnav { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
@@ -282,6 +280,9 @@ a:hover { color: #F8C78C; }
   border: 6px solid var(--peach);
   box-shadow: 0 6px 28px rgba(244, 181, 110, 0.3);
 }
+/* Logo işareti (docs/brand/logo-isaret.svg): madalyon çerçevesi yok, yalnızca lamba ışığı. */
+.medallion--logo::after { display: none; }
+.medallion--logo img { border: 0; border-radius: 0; box-shadow: none; object-fit: contain; }
 
 /* Şeftali çip (PeachBadge) */
 .badge {
@@ -681,7 +682,7 @@ footer.site nav a:hover { color: var(--ink); background: rgba(244, 235, 224, 0.0
   <header class="lamp lamp--compact">
     <nav class="topbar" aria-label="Site">
       <a class="brand" href="https://masaluyku.com/">
-        <img src="img/bear.svg" alt="" width="40" height="40">
+        <img src="img/logo.svg" alt="" width="40" height="40">
         <span>Masal Uyku</span>
       </a>
       <div class="topnav">
@@ -707,51 +708,80 @@ footer.site nav a:hover { color: var(--ink); background: rgba(244, 235, 224, 0.0
     <section class="qa">
       <h3>Nasıl başlarım?</h3>
       <p>
-        App Store'dan Masal Uyku'yu indir, "Sign in with Apple" ile giriş yap. Çocuğun adını ve ay-bazlı yaşını
-        gir. Hazır kütüphaneden bir hikaye seçip dinlemeye başla.
+        Uygulamada Apple ile giriş yap. Önce ebeveyn iznini ver, sonra çocuğunun adını, yaşını ve sevdiği
+        şeyleri (en çok 6) ekle. Ana sayfadaki hazır masallardan birine dokunup hemen dinlemeye başlayabilirsin.
       </p>
     </section>
-
-    <section class="qa">
-      <h3>Yeni hikaye nasıl üretilir?</h3>
-      <p>
-        Ana ekranda "Yeni hikaye" → tema veya not gir, "Oluştur" de. Yapay zeka ~10 saniye içinde Türkçe bir
-        hikaye yazar; ardından ses sentezleyici hikayeyi sıcak bir kadın sesiyle okur (~20-30 saniye).
-      </p>
-    </section>
-
     <section class="qa">
       <h3>Hangi yaşa uygun?</h3>
       <p>
-        Hedef yaş aralığı 2-5 yaştır. Daha büyük çocuklar için süre ve karmaşıklık ayarları sayesinde
-        kullanılabilirliği genişletilebilir.
+        Bebeklikten okul öncesine kadar (yaklaşık 0-6 yaş). Masal çocuğunun yaşına göre yazılır; cümlelerin
+        uzunluğu ve anlatım yaşa göre değişir.
+      </p>
+    </section>
+    <section class="qa">
+      <h3>Android'de var mı?</h3>
+      <p>
+        Şimdilik iPhone için. Android sürümü hazırlanıyor.
       </p>
     </section>
 
-    <h2>Hikaye ve ses</h2>
+    <h2>Masallar</h2>
 
     <section class="qa">
-      <h3>Hikayeler ne kadar uzun olabilir?</h3>
+      <h3>Hazır masallar ücretli mi?</h3>
       <p>
-        Kısa (1-3 dk), orta (5-10 dk) ve uzun (15+ dk) seçenekler mevcut. Uzun hikayeler için ses sentezi biraz
-        daha sürer.
+        Hayır. Hazır masalların hepsi herkese ücretsizdir.
+      </p>
+    </section>
+    <section class="qa">
+      <h3>Kişiye özel masal nasıl yazdırılır?</h3>
+      <p>
+        Ana sayfanın üstündeki kartta "Masalını yaz"a dokun. Masalın ne kadar süreceğini (Kısa ≈ 3 dk, Orta ≈ 5 dk,
+        Uzun ≈ 8 dk) ve bu gece masalda neler olsun istediğini seç; istersen "Bugün nasıldı?" ve "Bugün ne oldu?"
+        sorularını da işaretle. Masal genellikle yarım dakika ile bir dakika arasında yazılır. Beğenirsen
+        "Beğendim, kaydet ve dinle"ye dokun; beğenmezsen yeniden yazdırabilirsin.
+      </p>
+    </section>
+    <section class="qa">
+      <h3>Kişiye özel masal ücretli mi?</h3>
+      <p>
+        İlk kişiye özel masal hediyedir. Sonrası için abonelik gerekir: aylık ve yıllık planda haklar aynıdır,
+        ayda 10 kişiye özel masal yazdırabilirsin. Hak yalnızca masalı kaydedince düşer ve her ay başında
+        yenilenir; beğenmediğin masalı yeniden yazdırmak hakkından düşmez. Aboneliği App Store hesap
+        ayarlarından istediğin an iptal edebilirsin.
+      </p>
+    </section>
+    <section class="qa">
+      <h3>Aynı masalı tekrar dinleyebilir miyim?</h3>
+      <p>
+        Evet. Kaydettiğin masallar Kitaplık'ta durur; istediğin zaman yeniden dinleyebilirsin. Oynatıcıda
+        "Tekrarla" açıkken masal bitince baştan başlar.
       </p>
     </section>
 
-    <section class="qa">
-      <h3>Ses neden duraklıyor?</h3>
-      <p>
-        Bağlantı durumuna göre ses dosyası parça parça yüklenebilir. Telefonu kilitlersen veya başka uygulamaya
-        geçersen ses arka planda devam eder (UIBackgroundModes: audio izni). Lock screen'den durdurabilir,
-        tekrar başlatabilirsin.
-      </p>
-    </section>
+    <h2>Gece ve dinleme</h2>
 
     <section class="qa">
-      <h3>Aynı hikayeyi tekrar dinleyebilir miyim?</h3>
+      <h3>Uyku zamanlayıcı nasıl çalışır?</h3>
       <p>
-        Evet. Üretilen her hikaye ve ses dosyası kütüphanene kaydedilir. Çocuğun aynı hikayeyi tekrar tekrar
-        dinlemek istediğinde yeniden üretmeye gerek yok — kütüphaneden seç, oynat.
+        Oynatıcıda "Uyku zamanlayıcı"ya dokun: masal 10, 20, 30 ya da 45 dakika sonra veya "Masal bitince" durur.
+        Ayarlar'dan her masalda kullanılacak varsayılan zamanlayıcıyı seçebilirsin. Zamanlayıcı ile "Tekrarla"
+        birlikte açık olamaz; biri açılınca diğeri kapanır.
+      </p>
+    </section>
+    <section class="qa">
+      <h3>Gece ışığı nedir?</h3>
+      <p>
+        Açıksa masal bitince (ya da zamanlayıcı masalı durdurunca) ekran 15 dakika loş bir ışıkla yanar, sonra
+        kendiliğinden söner. Oynatıcıdan ya da Ayarlar'dan açıp kapatabilirsin; başlangıçta kapalıdır.
+      </p>
+    </section>
+    <section class="qa">
+      <h3>Telefon kilitliyken de çalar mı?</h3>
+      <p>
+        Evet. Masal arka planda ve ekran kilitliyken de çalar. Kilit ekranından ve Denetim Merkezi'nden
+        duraklatabilir, 15 saniye ileri ya da geri alabilirsin.
       </p>
     </section>
 
@@ -760,21 +790,26 @@ footer.site nav a:hover { color: var(--ink); background: rgba(244, 235, 224, 0.0
     <section class="qa">
       <h3>Hesabımı nasıl silerim?</h3>
       <p>
-        Uygulama içinden Profil → Hesabımı Sil → Onayla. Çocuk profilleri, hikayeler, ses dosyaları ve
+        Ayarlar'da "Hesabımı ve verilerimi sil"e dokun ve onayla. Çocuk profilleri, masallar, ses dosyaları ve
         Masal Uyku profilin 30 gün içinde kalıcı olarak silinir. Giriş kaydın ayrı tutulur; ayrıntı ve silme isteği için
         <a href="privacy#saklama">Gizlilik → Saklama süresi</a>.
       </p>
     </section>
-
+    <section class="qa">
+      <h3>Verilerimi indirebilir miyim?</h3>
+      <p>
+        Evet. Ayarlar'da "Verilerimi indir"e dokun; hazırlanan dosyayı kaydedebilir ya da paylaşabilirsin.
+      </p>
+    </section>
     <section class="qa">
       <h3>Verilerim nereye gidiyor?</h3>
       <p>
-        Sunucularımız Supabase üzerinde çalışır; masal metni OpenAI ile yazılır ve denetlenir, sesler OpenAI ya da ElevenLabs ile hazırlanır; düzenlenmiş metin denetiminde DeepSeek kullanılır.
-        Detaylar için <a href="privacy.html">Gizlilik Politikası</a> ve
+        Hesabın, çocuk profillerin, masalların ve sesler Supabase'te saklanır. Masal metni OpenAI ile yazılır ve
+        denetlenir; sesler OpenAI ya da ElevenLabs ile hazırlanır. Çökme ve kullanım ölçümleri için Google Firebase
+        kullanılır; çocuğuna ait hiçbir bilgi buna girmez. Ayrıntılar için <a href="privacy.html">Gizlilik Politikası</a> ve
         <a href="kvkk.html">KVKK Aydınlatma Metni</a>.
       </p>
     </section>
-
     <section class="qa">
       <h3>Reklam ve takip var mı?</h3>
       <p>
@@ -787,31 +822,36 @@ footer.site nav a:hover { color: var(--ink); background: rgba(244, 235, 224, 0.0
     <h2>Sorun giderme</h2>
 
     <section class="qa">
-      <h3>Hikaye üretilemiyor</h3>
+      <h3>Masal yazılamıyor</h3>
       <p>
-        Günlük 5 hikaye üst sıkıntısına ulaşmış olabilirsin (kötüye kullanım koruması). Yarın aynı saatte
-        sayaç sıfırlanır. Sayaç sorununa rağmen üretim başarısızsa internet bağlantını kontrol edip uygulamayı
-        yeniden başlat.
+        Bir günde yazdırılabilecek masal sayısının sınırına ulaşmış olabilirsin (kötüye kullanım koruması); sınır
+        24 saat içinde açılır. Aboneysen bu ayki kişiye özel masal hakkın bitmiş olabilir; hak her ay başında
+        yenilenir. Bunlar değilse internet bağlantını kontrol edip tekrar dene.
       </p>
     </section>
-
     <section class="qa">
-      <h3>Lock screen kontrolü görünmüyor</h3>
+      <h3>Ses geç başlıyor</h3>
       <p>
-        Sesin başladığından emin ol; ardından telefonu kilitle. iOS 17+ varsayılan olarak Now Playing'i lock
-        screen'de gösterir. Görünmüyorsa Settings → Notifications → Now Playing iznini kontrol edebilirsin.
+        Kişiye özel masalın sesi ilk dinlemede hazırlanır; bu bir dakika kadar sürebilir, bağlantı yavaşsa biraz
+        daha uzun. Bir kez dinlenen masal cihazda saklanır ve sonraki dinlemelerde hemen başlar.
       </p>
     </section>
-
     <section class="qa">
-      <h3>"Sign in with Apple" başarısız</h3>
+      <h3>Kilit ekranında kontroller görünmüyor</h3>
       <p>
-        Cihazın iCloud hesabıyla aynı Apple ID kullanıldığından emin ol. Ayarlar'dan Apple ID'nde 2FA aktifse
-        yeniden denerken doğrulama kodu girmen gerekebilir.
+        Masal çalarken telefonu kilitle; kontroller kilit ekranında ve Denetim Merkezi'nde görünür. Görünmüyorsa
+        masalı uygulamada bir kez duraklatıp yeniden başlat.
+      </p>
+    </section>
+    <section class="qa">
+      <h3>Apple ile giriş başarısız</h3>
+      <p>
+        Cihazında bir Apple hesabıyla oturum açık olmalı (Ayarlar'ın en üstü). İnternet bağlantını kontrol edip
+        tekrar dene; iki adımlı doğrulama açıksa doğrulama kodu istenebilir.
       </p>
     </section>
 
-    <h2>Daha fazlası</h2>
+    <h2>Bize ulaş</h2>
 
     <section class="qa qa--contact">
       <h3 id="iletisim">İletişim, geri bildirim ve hata raporu</h3>
@@ -821,13 +861,6 @@ footer.site nav a:hover { color: var(--ink); background: rgba(244, 235, 224, 0.0
       </p>
     </section>
 
-    <section class="qa">
-      <h3>Yol haritası</h3>
-      <p>
-        Sıradaki büyük güncellemeler: ebeveyn ses klonlaması (kendi sesinizle hikaye dinletme), favoriler,
-        paylaşılabilir hikaye linkleri, Alexa Echo entegrasyonu.
-      </p>
-    </section>
   </main>
 
   <footer class="site">
