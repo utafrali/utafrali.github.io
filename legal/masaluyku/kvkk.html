@@ -181,8 +181,6 @@ a:hover { color: #F8C78C; }
 .brand:hover { color: var(--ink); }
 .brand img {
   width: 40px; height: 40px;
-  border-radius: 12px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
 }
 
 .topnav { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
@@ -282,6 +280,9 @@ a:hover { color: #F8C78C; }
   border: 6px solid var(--peach);
   box-shadow: 0 6px 28px rgba(244, 181, 110, 0.3);
 }
+/* Logo işareti (docs/brand/logo-isaret.svg): madalyon çerçevesi yok, yalnızca lamba ışığı. */
+.medallion--logo::after { display: none; }
+.medallion--logo img { border: 0; border-radius: 0; box-shadow: none; object-fit: contain; }
 
 /* Şeftali çip (PeachBadge) */
 .badge {
@@ -681,7 +682,7 @@ footer.site nav a:hover { color: var(--ink); background: rgba(244, 235, 224, 0.0
   <header class="lamp lamp--compact">
     <nav class="topbar" aria-label="Site">
       <a class="brand" href="https://masaluyku.com/">
-        <img src="img/bear.svg" alt="" width="40" height="40">
+        <img src="img/logo.svg" alt="" width="40" height="40">
         <span>Masal Uyku</span>
       </a>
       <div class="topnav">
