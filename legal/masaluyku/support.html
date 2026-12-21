@@ -304,43 +304,6 @@ a:hover { color: #F8C78C; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 26px; }
 .hero-note { color: var(--ink-soft); font-size: 14px; margin-top: 12px; }
 
-/* Söz satırları (Welcome ekranındaki "promise") */
-.promises {
-  list-style: none;
-  display: grid;
-  gap: 10px;
-  width: 100%;
-  max-width: 460px;
-  margin-top: 30px;
-  text-align: left;
-}
-.promises li {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 64px;
-  padding: 10px 14px 10px 10px;
-  border-radius: var(--r-pill);
-  background: var(--surface);
-  border: 1px solid rgba(133, 122, 148, 0.35);
-  font-weight: 700;
-  line-height: 1.35;
-}
-.promises .icon-inline {
-  flex: none;
-  width: 44px; height: 44px; border-radius: 50%;
-  display: inline-flex; align-items: center; justify-content: center;
-  background: rgba(244, 181, 110, 0.13); color: var(--peach);
-}
-.promises .tick {
-  flex: none; margin-left: auto;
-  width: 30px; height: 30px; border-radius: 50%;
-  display: inline-flex; align-items: center; justify-content: center;
-  background: rgba(244, 181, 110, 0.14); color: var(--peach);
-}
-.promises svg.pi { width: 20px; height: 20px; }
-.promises .tick svg.pi { width: 15px; height: 15px; stroke-width: 3.2; }
-
 /* ---------- Sayfa gövdesi ---------- */
 
 .page { max-width: var(--max-w); margin: 0 auto; padding: 56px 20px 40px; }
@@ -490,7 +453,10 @@ a:hover { color: #F8C78C; }
 
 /* Hap satırlar (PillRow) + şeftali ikon dairesi (IconCircle) */
 .pills { list-style: none; display: grid; gap: 10px; margin-top: 24px; }
-@media (min-width: 760px) { .pills--two { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 760px) {
+  .pills--two { grid-template-columns: 1fr 1fr; }
+  .pills--two > .pill:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 .pill {
   display: flex;
   align-items: center;

@@ -304,43 +304,6 @@ a:hover { color: #F8C78C; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 26px; }
 .hero-note { color: var(--ink-soft); font-size: 14px; margin-top: 12px; }
 
-/* Söz satırları (Welcome ekranındaki "promise") */
-.promises {
-  list-style: none;
-  display: grid;
-  gap: 10px;
-  width: 100%;
-  max-width: 460px;
-  margin-top: 30px;
-  text-align: left;
-}
-.promises li {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 64px;
-  padding: 10px 14px 10px 10px;
-  border-radius: var(--r-pill);
-  background: var(--surface);
-  border: 1px solid rgba(133, 122, 148, 0.35);
-  font-weight: 700;
-  line-height: 1.35;
-}
-.promises .icon-inline {
-  flex: none;
-  width: 44px; height: 44px; border-radius: 50%;
-  display: inline-flex; align-items: center; justify-content: center;
-  background: rgba(244, 181, 110, 0.13); color: var(--peach);
-}
-.promises .tick {
-  flex: none; margin-left: auto;
-  width: 30px; height: 30px; border-radius: 50%;
-  display: inline-flex; align-items: center; justify-content: center;
-  background: rgba(244, 181, 110, 0.14); color: var(--peach);
-}
-.promises svg.pi { width: 20px; height: 20px; }
-.promises .tick svg.pi { width: 15px; height: 15px; stroke-width: 3.2; }
-
 /* ---------- Sayfa gövdesi ---------- */
 
 .page { max-width: var(--max-w); margin: 0 auto; padding: 56px 20px 40px; }
@@ -490,7 +453,10 @@ a:hover { color: #F8C78C; }
 
 /* Hap satırlar (PillRow) + şeftali ikon dairesi (IconCircle) */
 .pills { list-style: none; display: grid; gap: 10px; margin-top: 24px; }
-@media (min-width: 760px) { .pills--two { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 760px) {
+  .pills--two { grid-template-columns: 1fr 1fr; }
+  .pills--two > .pill:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 .pill {
   display: flex;
   align-items: center;
@@ -724,10 +690,10 @@ footer.site nav a:hover { color: var(--ink); background: rgba(244, 235, 224, 0.0
         <tr><th>Veri kategorisi</th><th>Veri</th></tr>
       </thead>
       <tbody>
-        <tr><td>Kimlik</td><td>Apple ya da Google hesabı kimliği, kullanıcı kimliği, tercihen ad-soyad (Google ile girişte ad ve profil fotoğrafı bağlantısı)</td></tr>
+        <tr><td>Kimlik</td><td>Apple ya da Google hesabı kimliği, kullanıcı kimliği, e-postayla açılan hesapta şifrenin geri çevrilemez özeti, tercihen ad-soyad (Google ile girişte ad ve profil fotoğrafı bağlantısı)</td></tr>
         <tr><td>İletişim</td><td>E-posta adresi (Apple özel relay olabilir)</td></tr>
         <tr><td>Müşteri işlem</td><td>Çocuk ön adı, ay-bazlı yaş, seçilen ilgi alanları ve "Bugün nasıldı?" cevapları, oluşturulan hikayeler, ses dosyaları ve hikaye beğenileri; abonelik satın alma kaydı (ödeme bilgisi yok)</td></tr>
-        <tr><td>İşlem güvenliği</td><td>Günlük üretim sayaçları, çökme ve hata kayıtları (cihaz modeli, işletim sistemi ve uygulama sürümü)</td></tr>
+        <tr><td>İşlem güvenliği</td><td>Günlük üretim sayaçları, çökme ve hata kayıtları (cihaz modeli, işletim sistemi ve uygulama sürümü); e-postayla girişte kod isteklerinde e-posta ve IP adresinin SHA-256 özeti (iki gün)</td></tr>
         <tr><td>Kullanım bilgisi</td><td>Kimliğe bağlanmayan uygulama içi olaylar, performans ölçümleri, Firebase uygulama kimlikleri ve IP'den çıkarılan yaklaşık konum (ebeveyn onayından sonra); çocuğa ait veri içermez</td></tr>
       </tbody>
     </table>
@@ -754,8 +720,8 @@ footer.site nav a:hover { color: var(--ink); background: rgba(244, 235, 224, 0.0
     <h2>5. Aktarım</h2>
     <p>Kişisel verileriniz aşağıdaki kategorilerde aktarılır:</p>
     <ul>
-      <li><strong>Yurtdışına aktarım:</strong> Apple, Google (Firebase dahil), Supabase, OpenAI, ElevenLabs, DeepSeek ve
-        Netlify hizmet sağlayıcılarına; yalnızca hizmetin sunumu ve iyileştirilmesi için gerekli ölçüde.</li>
+      <li><strong>Yurtdışına aktarım:</strong> Apple, Google (Firebase dahil), Supabase, OpenAI, ElevenLabs, DeepSeek, Resend
+        ve Netlify hizmet sağlayıcılarına; yalnızca hizmetin sunumu ve iyileştirilmesi için gerekli ölçüde.</li>
       <li>Hizmet sağlayıcıların sunucularının bir kısmı AB, ABD ve Çin bölgelerinde bulunabilir.</li>
       <li>Veriler reklam, pazarlama veya üçüncü taraf profilleme amacıyla satılmaz veya paylaşılmaz.</li>
     </ul>
@@ -765,7 +731,7 @@ footer.site nav a:hover { color: var(--ink); background: rgba(244, 235, 224, 0.0
       <li>Hesap aktifken: kullanıcı talebine kadar saklanır.</li>
       <li>Hesap silindiğinde: 30 gün içinde Masal Uyku'ya ait tüm kişisel veriler (çocuk profilleri, masallar, ses
         dosyaları, Masal Uyku profili) kalıcı olarak silinir.</li>
-      <li>Giriş kaydı (e-posta adresi, Apple/Google kimliği) aynı geliştiricinin diğer uygulamalarıyla ortak bir giriş
+      <li>Giriş kaydı (e-posta adresi, şifre özeti, Apple/Google kimliği) aynı geliştiricinin diğer uygulamalarıyla ortak bir giriş
         hizmetinde tutulur ve Masal Uyku verilerinin silinmesiyle silinmez; silinmesi
         <a href="support.html#iletisim">destek sayfasındaki</a> iletişim kanalından başvurularak istenebilir ve
         30 gün içinde yerine getirilir.</li>
