@@ -660,7 +660,7 @@ footer.site nav a:hover { color: var(--ink); background: rgba(244, 235, 224, 0.0
 
     <div class="lamp-body">
       <h1 class="tool-title">KVKK Aydınlatma Metni</h1>
-      <p class="lamp-meta">Son güncelleme: 19 Aralık 2026</p>
+      <p class="lamp-meta">Son güncelleme: 27 Aralık 2026</p>
     </div>
   </header>
 
@@ -690,26 +690,33 @@ footer.site nav a:hover { color: var(--ink); background: rgba(244, 235, 224, 0.0
         <tr><th>Veri kategorisi</th><th>Veri</th></tr>
       </thead>
       <tbody>
-        <tr><td>Kimlik</td><td>Apple ya da Google hesabı kimliği, kullanıcı kimliği, e-postayla açılan hesapta şifrenin geri çevrilemez özeti, tercihen ad-soyad (Google ile girişte ad ve profil fotoğrafı bağlantısı)</td></tr>
+        <tr><td>Kimlik</td><td>Apple hesabı kimliği, kullanıcı kimliği. Google ile ve e-postayla giriş şu an kapalıdır; açılınca Google hesabı kimliği, adı ve profil fotoğrafı bağlantısı ya da e-postayla açılan hesapta şifrenin geri çevrilemez özeti</td></tr>
         <tr><td>İletişim</td><td>E-posta adresi (Apple özel relay olabilir)</td></tr>
-        <tr><td>Müşteri işlem</td><td>Çocuk ön adı, ay-bazlı yaş, seçilen ilgi alanları ve "Bugün nasıldı?" cevapları, oluşturulan hikayeler, ses dosyaları ve hikaye beğenileri; abonelik satın alma kaydı (ödeme bilgisi yok)</td></tr>
-        <tr><td>İşlem güvenliği</td><td>Günlük üretim sayaçları, çökme ve hata kayıtları (cihaz modeli, işletim sistemi ve uygulama sürümü); e-postayla girişte kod isteklerinde e-posta ve IP adresinin SHA-256 özeti (iki gün)</td></tr>
-        <tr><td>Kullanım bilgisi</td><td>Kimliğe bağlanmayan uygulama içi olaylar, performans ölçümleri, Firebase uygulama kimlikleri ve IP'den çıkarılan yaklaşık konum (ebeveyn onayından sonra); çocuğa ait veri içermez</td></tr>
+        <tr><td>Müşteri işlem</td><td>Çocuk ön adı, ay-bazlı yaş, seçilen ilgi alanları ve süre, "Bugün nasıldı?" / "Bugün ne oldu?" cevapları (kaydedilen masalla birlikte), kaydedilen hikayeler, ses dosyaları, hikaye beğenileri ve "Beğenmedim" nedeni; ebeveyn izninin kaydı (metin ve uygulama sürümü, zaman); abonelik satın alma kaydı (ödeme bilgisi yok)</td></tr>
+        <tr><td>İşlem güvenliği</td><td>Oturumun IP adresi ve istemci bilgisi (user agent); hesaba bağlı kullanım kayıtları (masal yazdırma, seslendirme ve hakkın düşmesi: zaman, sonuç, hizmet ve model, miktar, maliyet, varsa masalın kimlik numarası); çökme ve hata kayıtları (cihaz modeli, işletim sistemi, uygulama sürümü ve rastgele kurulum kimliği; ilk açılıştan itibaren); e-postayla girişte (şu an kapalı) kabul edilen kod isteklerinde e-posta ve IP adresinin SHA-256 özeti (iki günden eski özetler, kabul edilen bir sonraki kod isteğinde silinir)</td></tr>
+        <tr><td>Kullanım bilgisi</td><td>Kimliğe bağlanmayan uygulama içi olaylar ve performans ölçümleri (ebeveyn onayından sonra), Firebase uygulama kimlikleri ve IP'den çıkarılan yaklaşık konum; çocuğa ait veri içermez</td></tr>
       </tbody>
     </table>
     </div>
 
     <h2>3. İşleme Amaçları</h2>
     <ul>
-      <li>Hizmetin sunulması: kullanıcının çocuğuna özel hikaye üretmek ve sesini hazırlamak.</li>
+      <li>Hizmetin sunulması: kullanıcının çocuğunun adı, yaşı ve sevdiği şeylerle masal hazırlamak ve seslendirmek.</li>
       <li>Hesap yönetimi ve cihazlar arası senkronizasyon.</li>
       <li>Hizmet kalitesi ve güvenliğinin sağlanması.</li>
-      <li>Maliyet ve kötüye kullanım koruması (kullanıcı başına günlük üst sınırlar).</li>
+      <li>Maliyet ve kötüye kullanım koruması (kullanıcı başına günlük ve aylık üst sınırlar).</li>
       <li>Kanun ve yasal yükümlülüklerin yerine getirilmesi.</li>
     </ul>
 
     <h2>4. İşlemenin Hukuki Sebepleri</h2>
-    <p>Kişisel verileriniz KVKK madde 5/2 uyarınca aşağıdaki sebeplerle işlenir:</p>
+    <p>
+      Çocuğunuza ait veriler (adı, yaşı, seçtiğiniz ilgi alanları, "Bugün nasıldı?" / "Bugün ne oldu?" cevapları ve çocuğunuz için
+      hazırlanan masallar) KVKK madde 5/1 uyarınca, uygulamada verdiğiniz <strong>açık rızaya</strong> dayanılarak işlenir. Rızanızı
+      istediğiniz an geri alabilirsiniz: hesabınızı uygulamadan silmeniz ya da
+      <a href="support.html#iletisim">destek sayfasındaki</a> iletişim kanalından bize yazmanız yeterlidir. Geri alma, önceki
+      işlemlerin hukuka uygunluğunu etkilemez.
+    </p>
+    <p>Diğer kişisel verileriniz KVKK madde 5/2 uyarınca aşağıdaki sebeplerle işlenir:</p>
     <ul>
       <li><strong>(c)</strong> Sözleşmenin kurulması veya ifası için zorunlu olması.</li>
       <li><strong>(ç)</strong> Kanuni yükümlülüğün yerine getirilmesi.</li>
@@ -720,25 +727,40 @@ footer.site nav a:hover { color: var(--ink); background: rgba(244, 235, 224, 0.0
     <h2>5. Aktarım</h2>
     <p>Kişisel verileriniz aşağıdaki kategorilerde aktarılır:</p>
     <ul>
-      <li><strong>Yurtdışına aktarım:</strong> Apple, Google (Firebase dahil), Supabase, OpenAI, ElevenLabs, DeepSeek, Resend
-        ve Netlify hizmet sağlayıcılarına; yalnızca hizmetin sunumu ve iyileştirilmesi için gerekli ölçüde.</li>
-      <li>Hizmet sağlayıcıların sunucularının bir kısmı AB, ABD ve Çin bölgelerinde bulunabilir.</li>
+      <li><strong>Yurtdışına aktarım:</strong> Apple, Google (Firebase dahil), Supabase, OpenAI, ElevenLabs, Resend
+        ve Netlify hizmet sağlayıcılarına; yalnızca hizmetin sunumu ve iyileştirilmesi için gerekli ölçüde. Google ile
+        ve e-postayla giriş şu an kapalı, uygulama da Google Play'de henüz yayında olmadığından bugün Google'a yalnızca
+        Firebase verileri gider, Resend'e veri gitmez.</li>
+      <li>Abonelik satın alınırken, aboneliği hesapla eşleştirmek için Masal Uyku hesap kimliği Apple'a gönderilir.</li>
+      <li>Çocuğun adı OpenAI'a gönderilmez; masalı seslendiren ElevenLabs masal metnini adla birlikte alır.</li>
+      <li>Kişiye özel masallar bugün hazır şablonlardan oluşturulur: yaşa ve seçilen süreye uyan masal seçilir, içine
+        çocuğun adı ve sevdiği şeylerden uygun olan biri eklenir. OpenAI yalnızca içerik denetimi yapar; masal metnini ve
+        "Bugün nasıldı?" / "Bugün ne oldu?" cevaplarını alır. Bu cevaplar bugün <strong>masalda
+        kullanılmaz</strong>; yine de denetim için OpenAI'a gönderilir ve masal kaydedilirse masalla birlikte saklanır. İleride masalları OpenAI yazarsa çocuğun ay cinsinden yaşını
+        ve seçilen ilgi alanlarını da alır.</li>
+      <li>Hesap ve masal verileri Almanya'da (Frankfurt) saklanır; diğer hizmet sağlayıcıların sunucuları AB ve ABD'de
+        bulunabilir.</li>
       <li>Veriler reklam, pazarlama veya üçüncü taraf profilleme amacıyla satılmaz veya paylaşılmaz.</li>
     </ul>
 
     <h2>6. Saklama Süresi</h2>
     <ul>
       <li>Hesap aktifken: kullanıcı talebine kadar saklanır.</li>
-      <li>Hesap silindiğinde: 30 gün içinde Masal Uyku'ya ait tüm kişisel veriler (çocuk profilleri, masallar, ses
-        dosyaları, Masal Uyku profili) kalıcı olarak silinir.</li>
-      <li>Giriş kaydı (e-posta adresi, şifre özeti, Apple/Google kimliği) aynı geliştiricinin diğer uygulamalarıyla ortak bir giriş
+      <li>Hesap silindiğinde: 30 gün içinde, aşağıda sayılan özetler ve 2. bölümdeki kod isteği özetleri dışında Masal Uyku'ya ait tüm kişisel veriler (çocuk profilleri, masallar, ses
+        dosyaları, beğeni, ebeveyn izni ve satın alma kayıtları, Masal Uyku profili) kalıcı olarak silinir.</li>
+      <li>Giriş kaydı (e-posta adresi, şifre özeti, Apple/Google kimliği, varsa oturum kayıtlarındaki IP adresi ve istemci bilgisi) aynı geliştiricinin diğer uygulamalarıyla ortak bir giriş
         hizmetinde tutulur ve Masal Uyku verilerinin silinmesiyle silinmez; silinmesi
         <a href="support.html#iletisim">destek sayfasındaki</a> iletişim kanalından başvurularak istenebilir ve
         30 gün içinde yerine getirilir.</li>
       <li>Kötüye kullanımı önlemek amacıyla (hesabı silip yeniden açarak hediye masalını ya da aylık hakları yeniden
         almak) silme sırasında yalnızca SHA-256 özetleri saklanır: hediyesini kullanmış ya da masal üretmiş hesabın
-        giriş kimliğinin ve e-posta adresinin özeti ile silindiği ayın kullanım kayıtlarında hesap kimliğinin özeti.</li>
-      <li>Anonim teknik kayıtlar 12 ayı aşmayacak şekilde tutulur.</li>
+        giriş kimliğinin ve e-posta adresinin özeti ile silindiği ayın ve silmeden önceki son 24 saatin
+        kullanım kayıtlarında hesap kimliğinin özeti. Bu özetler için belirlenmiş bir silme süresi yoktur, süresiz
+        saklanır.</li>
+      <li>Hizmet sağlayıcılarda: OpenAI aldığı metni en çok 30 gün saklayabilir. ElevenLabs'in üretim geçmişindeki kayıt,
+        ses hazırlanınca sildirilir; ElevenLabs'in yedeklerinde 30 güne kadar kalabilir.</li>
+      <li>Hesapla bağı koparılmış kullanım kayıtları (ör. bir masalın üretildiği tarih ve maliyeti) maliyet takibi için
+        tutulabilir.</li>
     </ul>
 
     <h2>7. Kanun'un 11. Maddesi Kapsamındaki Haklarınız</h2>
