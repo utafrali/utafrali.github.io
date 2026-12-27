@@ -660,7 +660,7 @@ footer.site nav a:hover { color: var(--ink); background: rgba(244, 235, 224, 0.0
 
     <div class="lamp-body">
       <h1 class="tool-title">Gizlilik Politikası</h1>
-      <p class="lamp-meta">Son güncelleme: 21 Aralık 2026</p>
+      <p class="lamp-meta">Son güncelleme: 27 Aralık 2026</p>
     </div>
   </header>
 
@@ -689,56 +689,72 @@ footer.site nav a:hover { color: var(--ink); background: rgba(244, 235, 224, 0.0
 
     <h2 id="kim">1. Kim olduğumuz</h2>
     <p>
-      Masal Uyku, Türkçe konuşan ebeveynler için kişiselleştirilmiş çocuk uyku hikayeleri sunan bir iOS ve Android
-      uygulamasıdır (paket adı <code>uk.yengec.masaluyku</code>). Uygulamayı <strong>YENGEC LTD</strong> (Birleşik
+      Masal Uyku, Türkçe konuşan ebeveynler için kişiselleştirilmiş çocuk uyku hikayeleri sunan bir iPhone
+      uygulamasıdır (paket adı <code>uk.yengec.masaluyku</code>). Android sürümü hazırlanıyor, henüz yayında değil. Uygulamayı <strong>YENGEC LTD</strong> (Birleşik
       Krallık) yayınlar; bu politikadaki kişisel verilerin veri sorumlusu YENGEC LTD'dir. İletişim:
       <a href="mailto:destek@masaluyku.com">destek@masaluyku.com</a>.
     </p>
 
     <h2 id="toplanan">2. Toplanan veriler</h2>
 
-    <h3>2.1 Hesap bilgileri (Apple, Google ya da e-postayla giriş)</h3>
-    <p>Google ile giriş yaparsan Google hesabının <strong>e-posta adresi</strong>, <strong>adı</strong> ve
+    <h3>2.1 Hesap bilgileri</h3>
+    <p>Hazır masalları giriş yapmadan da dinleyebilirsin; bunun için senden ya da çocuğundan hiçbir bilgi istemeyiz.</p>
+    <p>Bugün yalnızca Apple ile giriş yapılır; Google ile ve e-postayla giriş şu an kapalıdır.</p>
+    <p>Google ile giriş açılır ve onu kullanırsan Google hesabının <strong>e-posta adresi</strong>, <strong>adı</strong> ve
       profil fotoğrafı bağlantısı hesabını oluşturmak için hesap sağlayıcımızda (Supabase) saklanır.</p>
-    <p>E-postayla hesap açarsan <strong>e-posta adresin</strong> ve şifren hesap sağlayıcımızda (Supabase) saklanır; şifre
+    <p>E-postayla giriş açılır ve onunla hesap açarsan <strong>e-posta adresin</strong> ve şifren hesap sağlayıcımızda (Supabase) saklanır; şifre
       yalnızca geri çevrilemez bir özet olarak tutulur, biz de göremeyiz. Doğrulama ve şifre yenileme kodları e-posta
-      gönderim hizmetimiz Resend üzerinden gönderilir. Kötüye kullanımı önlemek için her kod isteğinde e-posta
-      adresinin ve IP adresinin SHA-256 özeti iki gün saklanır, sonra silinir.</p>
+      gönderim hizmetimiz Resend üzerinden gönderilir. Kötüye kullanımı önlemek için kabul edilen her kod
+      isteğinde e-posta adresinin ve IP adresinin SHA-256 özeti saklanır; iki günden eski özetler, kimden gelirse gelsin
+      kabul edilen bir sonraki kod isteğinde silinir.</p>
     <p>Sign in with Apple ile giriş yaparsan:</p>
     <ul>
       <li>Apple ID üzerinden iletilen <strong>e-posta adresi</strong> (özel relay olabilir).</li>
-      <li>Apple tarafından sağlanan <strong>kullanıcı kimliği</strong> (uygulamaya özgü, anonim).</li>
-      <li>Adı veya soyadını paylaşmak isteğe bağlıdır; gizleyebilirsin.</li>
+      <li>Apple tarafından sağlanan <strong>kullanıcı kimliği</strong> (geliştiricinin uygulamalarına özgüdür, Apple hesabının
+        bilgilerini içermez; bkz. <a href="#saklama">Saklama süresi</a>).</li>
+      <li>Adını ve soyadını Apple'dan istemeyiz.</li>
     </ul>
+    <p>Giriş yaptığında oturumunun <strong>IP adresi</strong> ve uygulamanın gönderdiği <strong>istemci bilgisi</strong>
+      (user agent) hesap sağlayıcımızda (Supabase) giriş kaydınla birlikte tutulur.</p>
 
     <h3>2.2 Çocuk profili</h3>
     <ul>
       <li><strong>Çocuğun ön adı</strong> (hikayede kullanılması için).</li>
-      <li><strong>Yaşı</strong> ay cinsinden (hikaye uzunluğu ve dilini ayarlamak için).</li>
-      <li>Listeden seçtiğin <strong>ilgi alanları</strong> (ör. hayvanlar, uzay) ve masal isterken seçtiğin
-        "Bugün nasıldı?" / "Bugün ne oldu?" cevapları. Serbest metin kutusu yoktur.</li>
+      <li><strong>Yaşı</strong> ay cinsinden (yaşına uygun masalı seçmek için; masalın uzunluğunu senin seçtiğin süre belirler).</li>
+      <li>Listeden seçtiğin <strong>ilgi alanları</strong> (ör. hayvanlar, araçlar). Serbest metin kutusu yoktur.</li>
+      <li>Masal isterken istersen seçtiğin "Bugün nasıldı?" / "Bugün ne oldu?" cevapları. Bu cevaplar bugün
+        <strong>masalda kullanılmaz</strong>; yine de içerik denetimi için OpenAI'a gönderilir ve masalı kaydedersen
+        masalla birlikte saklanır.</li>
       <li>Birden fazla profil kaydedebilirsin; her biri kendi hesabınla ilişkilidir.</li>
       <li>Widget için girebileceğin doğum günü yalnızca cihazında tutulur, sunucuya gönderilmez.</li>
     </ul>
 
     <h3>2.3 Hikaye ve ses içeriği</h3>
     <ul>
-      <li>Oluşturduğun ya da dinlediğin hikayelerin <strong>metni ve ses dosyası</strong>.</li>
-      <li>Hikaye geçmişin (kütüphane), tekrar dinleyebilmen için saklanır.</li>
+      <li>Kaydettiğin kişiye özel masalların <strong>metni ve ses dosyası</strong>; yanında seçtiğin süre, ilgi alanları,
+        cevaplar ve çocuğunun o günkü yaşı.</li>
+      <li>Kaydettiğin masallar Kitaplık'ta, tekrar dinleyebilmen için saklanır. Kaydetmediğin taslağın metni sunucumuzda
+        saklanmaz; dinlediğin hazır masalların listesi hesabına kaydedilmez.</li>
       <li>Dinlediğin bir masalı "Beğendim" ya da "Beğenmedim" diye işaretlemen; masal isterken "Beğenmedim, yeniden yaz"
         dediğinde seçtiğin neden (ör. çok uzun).</li>
     </ul>
 
     <h3>2.4 Teknik veriler</h3>
     <ul>
-      <li>Günlük hikaye/ses üretim sayacı (kötüye kullanımı önlemek için).</li>
-      <li>Abonelik alırsan Apple ya da Google Play'in gönderdiği satın alma kaydı (ürün, bitiş tarihi); ödeme bilgin bize
-        gelmez.</li>
-      <li>Çökme ve hata raporları: cihaz modeli, işletim sistemi ve uygulama sürümü, hatanın teknik ayrıntısı
-        (Firebase Crashlytics).</li>
+      <li>Hesabına bağlı kullanım kayıtları: her masal yazdırman, seslendirmen ve aylık hakkından düşen her masal için
+        zaman, sonuç, kullanılan hizmet ve model, miktar, maliyet, varsa masalın kimlik numarası ve beğenin. Sınırları uygulamak, kötüye kullanımı
+        önlemek ve maliyeti izlemek için tutulur; masalı silsen de bu kayıtlar kalır.</li>
+      <li>Ebeveyn izninin kaydı: kabul ettiğin metnin sürümü, uygulama sürümü ve zamanı.</li>
+      <li>Abonelik alırsan Apple'ın gönderdiği satın alma kaydı (ürün, işlem numarası, satın alma ortamı, bitiş ve varsa iptal
+        tarihi); ödeme bilgin bize
+        gelmez. Uygulama Google Play'de henüz yayında değil.</li>
+      <li>Çökme ve hata raporları: cihaz modeli, işletim sistemi ve uygulama sürümü, hatanın teknik ayrıntısı ve rastgele
+        bir kurulum kimliği (Firebase Crashlytics). Bunlar ilk açılıştan başlayarak, giriş yapmadan kullanırken de
+        gönderilir.</li>
       <li>Uygulamanın nasıl kullanıldığına dair kimliğinle eşleştirilmeyen bilgiler (ör. hangi ekranın açıldığı, bir
         masalın dinlenmesi) ve uygulama performansı (açılış süresi, sunucu isteklerinin süresi) (Firebase Analytics ve
-        Performance Monitoring). Kullanım ve performans bilgisi yalnızca ebeveyn onayından sonra toplanır.</li>
+        Performance Monitoring). Kullanım ve performans bilgisi yalnızca ebeveyn onayından sonra toplanır;
+        iPhone'da Ayarlar → "Kullanım istatistikleri" ile kapatabilirsin.</li>
       <li>Firebase'in rastgele ürettiği uygulama ve kurulum kimlikleri ile bağlantının IP adresinden çıkarılan yaklaşık
         konum (ülke ya da bölge). Cihazın konum servisleri kullanılmaz.</li>
       <li>Bu bilgilere çocuğuna ait hiçbir veri (ad, yaş, sevdiği şeyler, masal metni) girmez.</li>
@@ -748,7 +764,7 @@ footer.site nav a:hover { color: var(--ink); background: rgba(244, 235, 224, 0.0
 
     <h2 id="amac">3. Verilerin kullanım amacı</h2>
     <ul>
-      <li>Sana özel hikayeler üretmek.</li>
+      <li>Çocuğunun adı, yaşı ve sevdiği şeylerle masal hazırlamak ve seslendirmek.</li>
       <li>Hesabını yönetmek ve cihazlar arasında geçmişini senkronize etmek.</li>
       <li>Servis sağlığını izlemek, çökmeleri ve hataları gidermek, uygulamayı iyileştirmek; maliyet/kötüye kullanımı
         sınırlamak.</li>
@@ -763,18 +779,23 @@ footer.site nav a:hover { color: var(--ink); background: rgba(244, 235, 224, 0.0
         <tr><th>Sağlayıcı</th><th>İşlev</th><th>Aktarılan veri</th></tr>
       </thead>
       <tbody>
-        <tr><td>Apple</td><td>Sign in with Apple, App Store dağıtımı ve abonelik doğrulaması</td><td>Apple kimliği, e-posta; satın alma kaydı (ödeme bilgisi yok)</td></tr>
-        <tr><td>Google</td><td>Google ile giriş, Google Play dağıtımı ve abonelik doğrulaması</td><td>E-posta, ad; satın alma belirteci</td></tr>
-        <tr><td>Resend</td><td>E-postayla girişte doğrulama ve şifre yenileme kodlarının gönderimi</td><td>E-posta adresi ve tek kullanımlık kod</td></tr>
+        <tr><td>Apple</td><td>Sign in with Apple, App Store dağıtımı ve abonelik doğrulaması</td><td>Apple kimliği, e-posta; satın alma kaydı (ödeme bilgisi yok). Satın alırken, aboneliği hesabınla eşleştirmek için Masal Uyku hesap kimliğin de Apple'a gönderilir</td></tr>
+        <tr><td>Google</td><td>Google ile giriş (şu an kapalı); Google Play dağıtımı ve abonelik doğrulaması (henüz yayında değil)</td><td>Bugün veri aktarılmaz. Açılınca: e-posta, ad, profil fotoğrafı bağlantısı; satın alma belirteci</td></tr>
+        <tr><td>Resend</td><td>E-postayla girişte (şu an kapalı) doğrulama ve şifre yenileme kodlarının gönderimi</td><td>Bugün veri aktarılmaz. Açılınca: e-posta adresi ve tek kullanımlık kod</td></tr>
         <tr><td>Google (Firebase)</td><td>Çökme raporları, kullanım istatistikleri ve performans ölçümü</td><td>Cihaz ve uygulama bilgisi, uygulama içi olaylar; kimliğinle eşleştirilmez, çocuk verisi gönderilmez</td></tr>
-        <tr><td>Supabase</td><td>Hesap, veri tabanı, dosya depolama</td><td>Hesap, profil, hikaye, ses</td></tr>
-        <tr><td>OpenAI</td><td>Masal metnini yazma, içerik güvenliği denetimi, metni sese dönüştürme</td><td>Çocuğun ön adı, ay cinsinden yaşı, seçtiğin ilgi alanları ve "Bugün nasıldı?" cevapları; masal metni</td></tr>
-        <tr><td>ElevenLabs</td><td>Metni sese dönüştürme</td><td>Masal metni (çocuğun adı metinde geçer)</td></tr>
-        <tr><td>DeepSeek</td><td>Düzenlenmiş masal metninin uygunluk denetimi (masal düzenleme şu an kapalı)</td><td>Masal metni; çocuğun adı gönderilmeden önce metinden çıkarılır</td></tr>
+        <tr><td>Supabase</td><td>Hesap, veri tabanı, dosya depolama</td><td>Hesap, oturum bilgisi (IP adresi, istemci bilgisi), çocuk profili, cevaplar, hikaye, ses, beğeni, ebeveyn izni, satın alma ve kullanım kayıtları</td></tr>
+        <tr><td>OpenAI</td><td>Masalın içerik güvenliği denetimi</td><td>Masal metni ve "Bugün nasıldı?" / "Bugün ne oldu?" cevapları (cevaplar bugün masalda kullanılmaz, yalnızca denetlenir). Çocuğun adı gönderilmez: metin başka bir adla denetlenir, ad metne sunucumuzda konur. Yaşı ve ilgi alanlarının listesi de gönderilmez; masal metninde sevdiği şeylerden biri geçebilir</td></tr>
+        <tr><td>ElevenLabs</td><td>Masalı seslendirme</td><td>Masal metni (çocuğun adı metinde geçer)</td></tr>
         <tr><td>Netlify</td><td>Tanıtım sitesi barındırma</td><td>Site ziyaretleri için standart sunucu kayıtları</td></tr>
       </tbody>
     </table>
     </div>
+    <p>
+      Kişiye özel masallar bugün hazır şablonlardan oluşturulur: çocuğunun yaşına ve seçtiğin süreye uyan masal seçilir,
+      içine adı ve sevdiği şeylerden uygun olan biri eklenir. OpenAI masal yazmaz. İleride masalları OpenAI'a
+      yazdırmaya başlayabiliriz. O zaman OpenAI, bugün aldıklarına ek olarak çocuğunun ay cinsinden yaşını ve seçtiğin
+      ilgi alanlarını da alır; çocuğunun adını yine almaz.
+    </p>
     <p class="soft">
       Bu sağlayıcılar yalnızca hizmetin işlevini yerine getirmek için veri işler; veriler reklam veya pazarlama
       için satılmaz.
@@ -783,60 +804,76 @@ footer.site nav a:hover { color: var(--ink); background: rgba(244, 235, 224, 0.0
     <h2 id="saklama">5. Saklama süresi</h2>
     <ul>
       <li>Hesap aktifken: tüm veriler saklanır, istediğin zaman erişebilir veya silebilirsin.</li>
-      <li>Hesap silindiğinde: çocuk profilleri, hikayeler, ses dosyaları ve Masal Uyku profilin <strong>30 gün içinde</strong>
-        kalıcı olarak silinir.</li>
-      <li>Giriş kaydın (e-posta adresi, şifre özeti, Apple/Google kimliği ve Google'dan gelen ad/fotoğraf bağlantısı), aynı
+      <li>Hesap silindiğinde: çocuk profilleri, hikayeler, ses dosyaları, beğeni, ebeveyn izni ve satın alma kayıtların ile
+        Masal Uyku profilin <strong>30 gün içinde</strong> kalıcı olarak silinir.</li>
+      <li>Giriş kaydın (e-posta adresi, şifre özeti, Apple/Google kimliği, Google'dan gelen ad/fotoğraf bağlantısı ve
+        varsa oturum kayıtlarındaki IP adresi ile istemci bilgisi), aynı
         geliştiricinin diğer uygulamalarıyla ortak bir giriş hizmetinde tutulur; Masal Uyku verilerini silmek bu kaydı
         silmez. Giriş kaydının da silinmesini <a href="support.html#iletisim">destek sayfasındaki</a>
         iletişim kanalından isteyebilirsin; 30 gün içinde silinir.</li>
+      <li>Hizmet sağlayıcılarda: OpenAI, aldığı metni kötüye kullanım denetimi için en çok 30 gün saklayabilir ve kendi
+        koşullarına göre modellerini eğitmek için kullanmaz. ElevenLabs aldığı metni ve ürettiği sesi üretim geçmişinde
+        tutar; ses hazırlanınca bu kaydı sildiririz, ElevenLabs'in yedeklerinde 30 güne kadar kalabilir.</li>
       <li>Yasal yükümlülük gereği saklanması gereken anonim teknik kayıtlar bu süreden ayrı tutulabilir.</li>
       <li>Kötüye kullanımı önlemek için (hesabı silip yeniden açarak hediye masalını ya da aylık hakları yeniden almak)
         silme sırasında yalnızca SHA-256 özetleri saklanır: hediyesini kullanmış ya da masal üretmiş hesabın giriş
-        kimliğinin ve e-posta adresinin özeti ile silindiği ayın kullanım kayıtlarında hesap kimliğinin özeti. Bu
-        özetler başka hiçbir amaçla kullanılmaz; daha eski kullanım kayıtları anonimleştirilir.</li>
+        kimliğinin ve e-posta adresinin özeti ile silindiği ayın ve silmeden önceki son 24 saatin kullanım kayıtlarında
+        hesap kimliğinin özeti. Bu özetler için belirlenmiş bir silme süresi yoktur, süresiz saklanır. Özetler başka
+        hiçbir amaçla kullanılmaz; daha eski kullanım kayıtları anonimleştirilir.</li>
     </ul>
 
     <h2 id="cocuk">6. Çocuk verisi</h2>
     <p>
-      Masal Uyku <strong>ebeveynler</strong> için tasarlanmıştır; hesabı bir yetişkin (Apple, Google ya da e-postayla) açar
-      ve kullanır. Çocuğun adı, ay-yaşı, seçtiğin ilgi alanları ve "Bugün nasıldı?" cevapları dışında çocuğa ait kişisel
+      Masal Uyku <strong>ebeveynler</strong> için tasarlanmıştır; hesabı bir yetişkin açar
+      ve kullanır. Çocuğun adı, ay-yaşı, seçtiğin ilgi alanları, "Bugün nasıldı?" / "Bugün ne oldu?" cevapları ve kaydettiğin masallar dışında çocuğa ait kişisel
       veri toplanmaz: konum yok, fotoğraf yok, ses kaydı yok, sunucuda doğum tarihi yok, sağlık verisi yok.
     </p>
     <p>
-      Tüm AI üretimi içerikler <strong>OpenAI moderation</strong> hizmetinden ve telifli karakter denetiminden geçer;
-      çocuk içeriği için eşik düşük tutulmuştur. Riskli içerik üretildiğinde reddedilir ve sana alternatif sunulur.
+      Kişiye özel her masal, sana gösterilmeden önce <strong>OpenAI moderation</strong> hizmetinden ve telifli karakter
+      denetiminden geçer;
+      çocuk içeriği için eşik düşük tutulmuştur. Denetimden geçmeyen masal reddedilir ve
+      yeniden denemen istenir.
     </p>
 
     <h2 id="haklar">7. Haklarınız</h2>
     <p>KVKK 11. madde ve GDPR kapsamında şu haklara sahipsin:</p>
     <ul>
-      <li><strong>Erişim:</strong> verilerinin kopyasını isteyebilirsin.</li>
+      <li><strong>Erişim:</strong> verilerinin kopyasını uygulamada Ayarlar → "Verilerimi indir" ile alabilirsin.
+        Dosyadaki ses bağlantıları 15 dakika geçerlidir; sesleri de istiyorsan bu sürede aç.</li>
       <li><strong>Düzeltme:</strong> yanlış veriyi düzeltebilirsin (uygulama içinden).</li>
-      <li><strong>Rızayı geri alma:</strong> verdiğin onayı geri almak için bize yazabilirsin; hesabını silmek de
-        verilerinin işlenmesini durdurur.</li>
-      <li><strong>Silme:</strong> hesabını ve tüm verilerini uygulama içinden tek dokunuşla silebilirsin.</li>
+      <li><strong>Rızayı geri alma:</strong> verdiğin onayı istediğin an geri alabilirsin. Onayı bütünüyle geri almak için
+        hesabını uygulamadan silmen yeterlidir, bize de yazabilirsin. Çocuk profilini silmek yalnızca
+        profili kaldırır, kaydettiğin masallar silinmez; masalları da silmek istersen önce onları Kitaplık'tan tek tek
+        sil.</li>
+      <li><strong>Silme:</strong> Masal Uyku hesabını ve verilerini uygulama içinden silebilirsin; ortak giriş kaydı için
+        <a href="#saklama">Saklama süresi</a> bölümüne bak.</li>
       <li><strong>İtiraz:</strong> verilerinin işlenmesine kısmen ya da tamamen itiraz edebilirsin.</li>
       <li><strong>Taşınabilirlik:</strong> verilerinin makine-okunur formatta dışa aktarılmasını isteyebilirsin.</li>
     </ul>
     <p>
       Haklarını kullanmak için <a href="support.html#iletisim">destek sayfasındaki</a> iletişim kanalından
-      bize ulaşabilir ya da uygulama içindeki "Hesabımı Sil" eylemini kullanabilirsin. Türkiye'de Kişisel Verileri Koruma
+      bize ulaşabilir ya da uygulamada Ayarlar'daki "Hesabımı ve verilerimi sil" düğmesini kullanabilirsin; aynı düğme ebeveyn izni ve ilk çocuk profili
+      ekranlarının altında da vardır. Türkiye'de Kişisel Verileri Koruma
       Kurulu'na, Birleşik Krallık'ta ICO'ya, AB'de bulunduğun ülkenin veri koruma otoritesine şikâyette bulunma hakkın da
       vardır.
     </p>
 
     <h2 id="guvenlik">8. Güvenlik</h2>
     <ul>
-      <li>Tüm trafik HTTPS (TLS 1.3) üzerinden şifrelenir.</li>
-      <li>Veriler Supabase tarafında <strong>kullanıcı başına izole</strong> (Row Level Security) saklanır.</li>
-      <li>Ses dosyaları kısa ömürlü (1 saatlik) imzalı URL'lerle erişilir; doğrudan paylaşılamaz.</li>
+      <li>Uygulama ile sunucular arasındaki bütün trafik HTTPS (TLS) ile şifrelenir.</li>
+      <li>Veri tabanı uygulamalara doğrudan açık değildir. Uygulamadan gelen ve hesap, çocuk ya da kişiye özel masal
+        verisine ulaşan her istekte giriş yapan hesap sunucuda doğrulanır; istek yalnızca o hesabın verisine ulaşır.
+        Uygulamanın yöneticisi, ayrı ve gizli bir anahtarla son masallardaki çocuk adına ve hesap e-postalarına
+        ulaşabilir. Hazır masallar girişsiz de açılır.</li>
+      <li>Kişiye özel masalların sesi 15 dakika geçerli imzalı adreslerle açılır; adresin süresi dolunca dosyaya
+        ulaşılamaz.</li>
       <li>Sunucu API anahtarları yalnızca server-side ortamlarda tutulur, istemciye iletilmez.</li>
     </ul>
 
     <h2 id="degisim">9. Politika değişiklikleri</h2>
     <p>
-      Bu politika güncellendiğinde "son güncelleme" tarihi değiştirilir. Önemli değişiklikler için uygulama içinden
-      bildirim gönderilir.
+      Bu politika güncellendiğinde "son güncelleme" tarihi değiştirilir. Çocuğunun verisinin nasıl işlendiğini
+      değiştiren bir güncellemede uygulama ebeveyn iznini yeniden ister.
     </p>
 
     <h2 id="iletisim">10. İletişim</h2>
